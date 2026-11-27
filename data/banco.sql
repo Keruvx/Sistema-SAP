@@ -1,68 +1,53 @@
--- BANCO DO PETSHOP
-CREATE DATABASE bd_petshop;
-DROP DATABASE bd_petshop;
+CREATE DATABASE petshop_db;
+DROP DATABASE petshop_db;
 
--- UTILIZAR O BANCO
-USE bd_petshop;
+USE petshop_db;
 
-
-CREATE TABLE tb_tutor(
-	id_tutor INT PRIMARY KEY AUTO_INCREMENT,
-    nome_tutor VARCHAR(50) NOT NULL,
-    email_tutor VARCHAR(50) NOT NULL,
-    senha_tutor VARCHAR(50),
-	dt_nasci_tutor DATE,
-    tel_tutor VARCHAR(15)
+CREATE TABLE usuarios (
+  id INT  AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  senha VARCHAR(255) NOT NULL,
+  telefone VARCHAR(20),
+  perfil ENUM('cliente', 'admin')
 );
 
-
-CREATE TABLE tb_pet(
-	id_pet INT PRIMARY KEY AUTO_INCREMENT,
-    nome_pet VARCHAR(45) NOT NULL,
-    dt_nasc_pet DATE,
-    tutor_pet INT,
-    FOREIGN KEY (tutor_pet) REFERENCES tb_tutor(id_tutor)
+CREATE TABLE pets (
+  id INT  AUTO_INCREMENT PRIMARY KEY,
+  usuario_id INT  NOT NULL,
+  nome VARCHAR(80) NOT NULL,
+  especie ENUM('cachorro', 'gato', 'ave', 'roedor', 'outro'),
+  raca VARCHAR(80),
+  data_nascimento DATE,
+	FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
 
 );
 
-
-CREATE TABLE tb_agenda(
-	id_consulta INT PRIMARY KEY AUTO_INCREMENT,
-    dt_consulta DATE,
-    confir_agenda TINYINT,
-    ident_pet INT,
-    FOREIGN KEY (ident_pet) REFERENCES tb_pet(id_pet)
+CREATE TABLE agendamentos (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  pet_id INT NOT NULL,
+  servico_id INT NOT NULL,
+  data DATE NOT NULL,
+  status ENUM('pendente', 'confirmado', 'concluido', 'cancelado'),
+    FOREIGN KEY (pet_id) REFERENCES pets(id)
 );
 
-
-INSERT INTO 
-	tb_tutor(nome_tutor, email_tutor, senha_tutor)
-VALUES 
-	("Cristiano", "cristiano@gmail.com", "ronal1"),
-	("Mario", "mario@gmail.com", "cogumelo"),
-	("Ash", "pika@gmail.com","pokedex");
-
-INSERT INTO 
-	tb_pet(nome_pet, dt_nasc_pet, tutor_pet)
+INSERT INTO
+  usuarios(nome, email, senha)
 VALUES
-	("Messi", "2001-09-11", 1),	
-	("Yoshy", "2000-01-26", 2),	
-  	("Pikachu", "2005-05-25", 3); 
-    
-INSERT INTO 
-	tb_agenda(dt_consulta, ident_pet)
+  ("Cristiano", "PaiDeRobo@gmail.com", "omilior")
+  ("Mario", "Cano@gmail.com", "cogumelo")
+  ("Ash", "Kanto@gmail.com", "mistys2")
+
+INSERT INTO
+  pets(nome, raca, usuario_id)
 VALUES
-	("2001-06-11", 3),	
-	("2001-06-26", 2),	
-  	("2001-06-25", 1); 
-    
-    
-    
--- EXCLUIR TABELAS
--- DROP TABLE tb_usuarios;
+  ("Messi", "FDP", 1)
+  ("Yoshy", "Dragao", 2) 
+  ("Pikachu", "Rato", 3)
 
 -- BUSCAR INFORMAÇÕES
-SELECT * FROM tb_tutor;
-SELECT * FROM tb_pet;
-SELECT * FROM tb_agenda;
+SELECT * FROM usuarios;
+SELECT * FROM pets;
+SELECT * FROM agendamento;
 
